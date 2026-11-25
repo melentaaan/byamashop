@@ -19,7 +19,7 @@ export async function createTestDatabase(name: string): Promise<pg.Client> {
   for (const f of readdirSync(dir).filter((x) => x.endsWith('.sql')).sort()) {
     await db.query(readFileSync(join(dir, f), 'utf8'));
   }
-  await db.query(readFileSync(join(ROOT, 'supabase/seed.sql'), 'utf8'));
+  await db.query(readFileSync(join(ROOT, 'tests/db/fixture-seed.sql'), 'utf8'));
   return db;
 }
 

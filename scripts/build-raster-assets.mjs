@@ -18,10 +18,10 @@ async function render(html, w, h, out) {
 const og = `<div style="width:1200px;height:630px;display:flex;align-items:center;gap:56px;padding:0 80px;box-sizing:border-box;background:linear-gradient(140deg,#fff0f7 0%,#f6efff 60%,#ece2fb 100%);font-family:Georgia,serif;position:relative;overflow:hidden">
   <div style="flex:1;display:flex;flex-direction:column;gap:28px">
     <img src="${svg('brand/logo.svg')}" style="width:440px">
-    <div style="font-size:52px;line-height:1.1;color:#2a0f33">Élégance, piété &amp; <i style="color:#c026d3">belles trouvailles</i></div>
-    <div style="font:500 24px system-ui,sans-serif;color:#553060">Robes &amp; tapis de prière · Parfums · Mode · Produits du Maroc<br>Livraison partout au Sénégal</div>
+    <div style="font-size:52px;line-height:1.1;color:#2a0f33">Parfums, soins &amp; <i style="color:#c026d3">belles trouvailles</i></div>
+    <div style="font:500 24px system-ui,sans-serif;color:#553060">Huiles de parfum · Soins du Maroc · Épicerie<br>Livraison partout au Sénégal</div>
   </div>
-  <img src="${svg('demo/editorial/hero.svg')}" style="width:380px;height:520px;object-fit:cover;border-radius:190px 190px 24px 24px;box-shadow:0 30px 60px -20px rgba(82,31,168,.35)">
+  <img src="data:image/webp;base64,${readFileSync(resolve(pub, 'products/huile-de-parfum-hero.webp')).toString('base64')}" style="width:380px;height:520px;object-fit:cover;border-radius:190px 190px 24px 24px;box-shadow:0 30px 60px -20px rgba(82,31,168,.35)">
   <div style="position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#ff6fb5,#c026d3,#7c3aed)"></div>
 </div>`;
 await render(og, 1200, 630, 'og-image.png');

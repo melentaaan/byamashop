@@ -9,7 +9,7 @@ import type {
   OrderWithItems, Page, PlaceOrderPayload, ProductWithRelations, Promotion, PublicOrder, StoreSettings,
 } from '../lib/types';
 import { ShopError } from '../lib/types';
-import { demoCategories, demoCollections, demoProducts } from '../data/demo/catalog';
+import { catalogCategories, catalogCollections, catalogId, catalogProducts } from '../data/catalog';
 import { defaultSettings, defaultZones } from '../data/demo/settings';
 import { mergeSettings } from '../lib/settings';
 import { applyDiscount, deliveryFee, discountPercentFor } from '../lib/pricing';
@@ -20,7 +20,8 @@ import type { AdminUser, Catalog, ShopBackend } from './types';
 const legalPages = import.meta.glob('/content/legal/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 export const DEMO_ADMIN = { email: 'admin@demo.byamashop', password: 'demo-byamashop' };
-const KEY = 'byamashop_demo_db_v1';
+/** La clé change avec le catalogue : un visiteur qui avait l'ancien catalogue en mémoire repart du nouveau. */
+const KEY = `byamashop_demo_db_v2_${catalogId}`;
 const SESSION_KEY = 'byamashop_demo_session';
 
 interface DemoDb {
@@ -48,9 +49,9 @@ function initialDb(): DemoDb {
     updated_at: new Date().toISOString(),
   }));
   return {
-    categories: structuredClone(demoCategories),
-    products: structuredClone(demoProducts),
-    collections: structuredClone(demoCollections),
+    categories: structuredClone(catalogCategories),
+    products: structuredClone(catalogProducts),
+    collections: structuredClone(catalogCollections),
     promotions: [],
     zones: structuredClone(defaultZones),
     settings: structuredClone(defaultSettings),

@@ -35,7 +35,7 @@ Le site est hébergé par :
 
 ## 4. Activité
 
-{{nom_boutique}} est une boutique en ligne basée à Dakar (Sénégal) proposant notamment des robes de prière, tapis de prière, parfums, vêtements de seconde main (friperie), tenues pour femmes (« Ensembles chez Cathy »), produits du Maroc, produits importés et produits de la gamme « Lasalmah ».
+{{nom_boutique}} est une boutique en ligne basée à Dakar (Sénégal) proposant notamment des parfums, des produits de soin et des produits d'épicerie.
 
 Les conditions de vente sont détaillées dans les [conditions générales de vente](/conditions-generales-de-vente).
 

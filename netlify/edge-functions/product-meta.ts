@@ -1,6 +1,6 @@
 import type { Config, Context } from '@netlify/edge-functions';
 import { injectMeta, supabaseGet } from './lib/meta.ts';
-import { demoProducts } from '../../src/data/demo/catalog.ts';
+import { shopProducts as demoProducts } from '../../src/data/shop/catalog.ts';
 
 interface Row { name: string; short_description: string; seo_title: string | null; seo_description: string | null; price: number; product_images: { url: string; position: number }[] }
 

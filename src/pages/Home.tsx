@@ -31,7 +31,7 @@ function Hero({ c }: { c: Catalog }) {
           {h.subtitle && <p className="lead">{h.subtitle}</p>}
           <div className="hero-ctas">
             <Link to={h.cta_href || '/boutique'} className="btn btn--primary btn--lg">{h.cta_label || 'Découvrir la boutique'} <Icon name="arrow-right" size={18} /></Link>
-            <Link to="/categorie/robes-de-priere" className="btn btn--secondary btn--lg">Robes de prière</Link>
+            {c.categories[0] && <Link to={`/categorie/${c.categories[0].slug}`} className="btn btn--secondary btn--lg">{c.categories[0].name}</Link>}
           </div>
           <ul className="hero-facts">
             <li><Icon name="truck" /> <span>Livraison {c.zones.some((z) => !z.is_pickup) ? 'à Dakar et dans les régions' : 'selon zones'}</span></li>
@@ -89,7 +89,7 @@ function Categories({ c }: { c: Catalog }) {
           </div>
           <Link to="/boutique" className="link-arrow">Toute la boutique <Icon name="arrow-right" /></Link>
         </Reveal>
-        <ul className="category-rail">
+        <ul className="category-rail" data-count={Math.min(c.categories.length, 4)}>
           {c.categories.map((cat, i) => {
             const n = c.products.filter((p) => p.category_id === cat.id).length;
             return (
@@ -144,7 +144,7 @@ function Collections({ c }: { c: Catalog }) {
           {cols.slice(0, 3).map((col, i) => (
             <Reveal key={col.id} className={`collection-cell ${i === 0 ? 'collection-cell--lead' : ''}`} delay={i * 90}>
             <Link to={`/collections/${col.slug}`} className={`collection-card ${i === 0 ? 'collection-card--lead' : ''}`}>
-              <img src={col.image_url ?? '/demo/editorial/story.svg'} alt="" width={800} height={1000} loading="lazy" />
+              <img src={col.image_url ?? '/products/huile-de-parfum.webp'} alt="" width={800} height={1000} loading="lazy" />
               <span className="collection-copy">
                 <span className="collection-count">{col.product_ids.length} articles</span>
                 <span className="collection-name">{col.name}</span>
@@ -190,7 +190,7 @@ function Story({ c }: { c: Catalog }) {
     <section className="section section--blush" aria-labelledby="story-title">
       <div className="container story">
         <Reveal className="story-media">
-          <img src="/demo/editorial/story.svg" alt="" width={800} height={1000} loading="lazy" />
+          <img src="/products/collage-boutique.webp" alt="" width={800} height={1000} loading="lazy" />
         </Reveal>
         <Reveal className="story-copy" delay={120}>
           <p className="eyebrow">Notre maison</p>
@@ -225,7 +225,7 @@ function ServiceStrip({ c }: { c: Catalog }) {
         <Reveal className="service" delay={180}>
           <span className="service-icon"><Icon name="chat" /></span>
           <h3>Un conseil ?</h3>
-          <p>Taille, couleur, disponibilité : écrivez-nous, nous vous répondons personnellement.</p>
+          <p>Une senteur, un conseil d’utilisation, une disponibilité : écrivez-nous, nous vous répondons personnellement.</p>
           {c.settings.whatsapp && <a className="text-link" href={waLink(c.settings.whatsapp, 'Bonjour Byamashop, j’ai une question.')} target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>}
         </Reveal>
       </div>
@@ -239,7 +239,7 @@ function Wholesale({ c }: { c: Catalog }) {
   return (
     <section className="wholesale-band" aria-labelledby="ws-title">
       <Reveal className="container wholesale-inner">
-        <img src="/demo/editorial/wholesale.svg" alt="" width={1600} height={900} loading="lazy" className="wholesale-img" />
+        <img src="/products/graisse-de-chameau-wide.webp" alt="" width={1600} height={900} loading="lazy" className="wholesale-img" />
         <div className="wholesale-copy">
           <p className="eyebrow eyebrow--light">Professionnels</p>
           <h2 id="ws-title">{w.title}</h2>

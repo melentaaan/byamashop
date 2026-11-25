@@ -1,6 +1,6 @@
 import type { Config } from '@netlify/edge-functions';
 import { buildSitemap, STATIC_PATHS, supabaseGet, type SitemapEntry } from './lib/meta.ts';
-import { demoCategories, demoProducts } from '../../src/data/demo/catalog.ts';
+import { shopCategories as demoCategories, shopProducts as demoProducts } from '../../src/data/shop/catalog.ts';
 
 export default async (request: Request) => {
   const origin = Netlify.env.get('VITE_SITE_URL') || new URL(request.url).origin;

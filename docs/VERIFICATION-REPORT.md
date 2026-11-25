@@ -1,6 +1,6 @@
 # Verification report
 
-Environment: Linux build container, Node 22, PostgreSQL 16.15 (local), Chromium (Playwright 1.63). Date: 8 November 2026, updated 10 November 2026.
+Environment: Linux build container, Node 22, PostgreSQL 16.15 (local), Chromium (Playwright 1.63). Date: 8 November 2026, updated 10 and 25 November 2026.
 Every result below was **actually executed** in this environment. Anything not executed is listed in §4 and §5.
 
 ## 1. Automated tests: results
@@ -44,6 +44,13 @@ Every result below was **actually executed** in this environment. Anything not e
 - Wave webhook signature verification
 - Wave Business payment link: invalid links refused in admin; "Payer avec Wave" button shown after a Wave order; the order stays "payment pending" (e2e + unit)
 - Provider payment confirmation (server-only, checks the amount, idempotent)
+
+### Shop catalogue (25 November 2026)
+The site now shows the shop's 6 real products. The automated suites run on the 34-product illustrated catalogue, kept as a test fixture: e2e via `VITE_DEMO_CATALOG=illustrated`, database tests via `tests/db/fixture-seed.sql`. That fixture exercises sizes, colours, stock limits and out-of-stock cases that the real catalogue does not have yet.
+
+The real-catalogue build was checked separately with a browser script, at desktop 1440 px and Pixel 7 size:
+- home, category, product and About pages: 0 serious or critical axe violations, no horizontal scroll, no console errors;
+- a Wave order placed: 2 500 + 1 500 delivery = 4 000 FCFA, status "Paiement en attente".
 
 ## 2. What the database tests prove
 

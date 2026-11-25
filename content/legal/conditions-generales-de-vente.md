@@ -16,7 +16,7 @@ Les ventes réalisées à distance sont notamment encadrées par la loi n° 2008
 
 ## 2. Produits
 
-Le Vendeur propose notamment : robes de prière, tapis de prière, parfums, vêtements de seconde main (friperie), tenues pour femmes (« Ensembles chez Cathy »), produits du Maroc, produits importés et produits de la gamme « Lasalmah ».
+Le Vendeur propose notamment des parfums, des produits de soin et des produits d'épicerie. La liste à jour des produits est celle présentée sur le site.
 
 Chaque produit est présenté avec une description, un prix et, si possible, des photos. Les photos sont aussi fidèles que possible mais de légères différences (couleur, rendu des matières) peuvent exister selon l'écran utilisé.
 

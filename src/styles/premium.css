@@ -135,3 +135,22 @@
   .category-rail::-webkit-scrollbar { display: none; }
   .category-rail > li { scroll-snap-align: start; }
 }
+
+/* ---------- Catégories : autant de colonnes que de catégories (jusqu'à 4) ---------- */
+@media (min-width: 700px) {
+  .category-rail[data-count='3'] { grid-template-columns: repeat(3, 1fr); }
+  .category-rail[data-count='2'] { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Bandeau « Revendeurs » : vraie photo en couleurs à droite ---------- */
+.wholesale-img { opacity: 1; mix-blend-mode: normal; object-position: right center; }
+.wholesale-inner::before { background: linear-gradient(100deg, var(--plum-900) 40%, rgb(42 15 51 / 0.85) 52%, rgb(42 15 51 / 0) 74%); }
+@media (max-width: 899.98px) {
+  .wholesale-inner::before { background: linear-gradient(180deg, rgb(42 15 51 / 0.2) 0%, var(--plum-900) 46%); }
+  .wholesale-img { object-position: center top; height: 55%; }
+}
+
+/* ---------- Fiche produit : une seule photo = pleine largeur (pas de colonne de vignettes) ---------- */
+@media (min-width: 960px) { .gallery--single { grid-template-columns: 1fr; } }
+/* l'image du bandeau « Revendeurs » passe sous le dégradé */
+.wholesale-img { z-index: -2; }

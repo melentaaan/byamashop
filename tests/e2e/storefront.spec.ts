@@ -3,7 +3,7 @@ import { addProduct, amount } from './helpers';
 
 test('1. navigation dans le catalogue : accueil → catégorie → fiche produit', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Élégance');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('belles trouvailles');
   await page.locator('.category-card', { hasText: 'Tapis de prière' }).click();
   await expect(page).toHaveURL(/\/categorie\/tapis-de-priere/);
   await expect(page.getByRole('heading', { level: 1, name: 'Tapis de prière' })).toBeVisible();

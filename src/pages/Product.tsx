@@ -66,7 +66,7 @@ function Gallery({ product }: { product: ProductWithRelations }) {
     if (el) el.scrollTo({ left: el.clientWidth * i, behavior: 'smooth' });
   };
   return (
-    <div className="gallery">
+    <div className={`gallery ${images.length > 1 ? '' : 'gallery--single'}`}>
       <div className="gallery-main">
         <div className="gallery-track" ref={track} onScroll={(e) => { const el = e.currentTarget; setActive(Math.round(el.scrollLeft / Math.max(1, el.clientWidth))); }}>
           {images.map((img, i) => (
@@ -243,7 +243,9 @@ export default function ProductPage() {
               <p className="pdp-condition"><Icon name="info" size={18} /> <span><strong>Article de seconde main.</strong> État : {product.condition_note}</span></p>
             )}
             {product.is_demo && (
-              <p className="pdp-demo"><span className="badge badge--demo">Démonstration</span> Produit d’exemple : nom, prix et visuels illustratifs.</p>
+              <p className="pdp-demo"><span className="badge badge--demo">Démonstration</span> {product.images.some((im) => im.url.endsWith('.svg'))
+                ? 'Produit d’exemple : nom, prix et visuels illustratifs.'
+                : 'Prix et stock de démonstration, à confirmer par la boutique.'}</p>
             )}
 
             {opt1.length > 0 && (

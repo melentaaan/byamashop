@@ -65,10 +65,17 @@ npm run build                    # type-check + production build
 ## Regenerating generated files
 
 ```bash
-npm run seed:generate             # supabase/seed.sql + supabase/installation-complete.sql from src/data/demo + content/legal
+npm run seed:generate             # supabase/seed.sql (shop catalogue), installation-complete.sql, tests/db/fixture-seed.sql (illustrated)
+node scripts/prepare-product-photos.mjs # content/product-photos/*.jpg → public/products/*.webp (cropped, uniform background)
 node scripts/build-logo.mjs       # vector logo (text converted to paths)
 node scripts/generate-demo-art.mjs  # demo illustrations in public/demo
 node scripts/build-raster-assets.mjs # og-image.png and PNG icons
 ```
+
+**Two catalogues:**
+- `src/data/shop/catalog.ts`: the shop's real products and photos, with **placeholder prices for now**. The demo site, the seed and the share previews use it.
+- `src/data/demo/catalog.ts`: 34 illustrated, fictional products used as the test fixture (`VITE_DEMO_CATALOG=illustrated`).
+
+`src/data/catalog.ts` chooses between them.
 
 The original site (static HTML/JS) is kept for reference in `docs/original-site/`.

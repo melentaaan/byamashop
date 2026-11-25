@@ -18,7 +18,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 7'] }, testMatch: /(mobile|a11y)\.spec/ },
   ],
   webServer: {
-    command: 'VITE_DEMO_MODE=true npx vite build --outDir dist-e2e && npx vite preview --outDir dist-e2e --port 4174 --strictPort',
+    command: 'VITE_DEMO_MODE=true VITE_DEMO_CATALOG=illustrated npx vite build --outDir dist-e2e && npx vite preview --outDir dist-e2e --port 4174 --strictPort',
     url: 'http://localhost:4174',
     reuseExistingServer: false,
     timeout: 120_000,

@@ -20,7 +20,7 @@ export function absoluteUrl(pathOrUrl: string): string {
 
 /** Métadonnées de page (React 19 les place automatiquement dans <head>). */
 export function Seo({ title, description, path, image, type = 'website', noindex, jsonLd }: SeoProps) {
-  const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Robes & tapis de prière, parfums, mode et produits du Maroc`;
+  const fullTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — Huiles de parfum, soins du Maroc et épicerie à Dakar`;
   const url = path !== undefined ? absoluteUrl(path) : undefined;
   const img = absoluteUrl(image && !image.startsWith('data:') && !image.endsWith('.svg') ? image : '/og-image.png');
   return (

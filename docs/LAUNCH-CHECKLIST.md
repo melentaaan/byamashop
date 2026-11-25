@@ -25,7 +25,9 @@ Nothing below has been invented in the code. Every business fact is either taken
 | Address | "Dakar, Sénégal" **(orig.)**: give the neighbourhood or pick-up point if any |
 | Contact e-mail | empty |
 | Opening hours | empty |
-| Instagram / TikTok / Facebook / Snapchat links | empty (the original had `#` placeholders) |
+| Instagram / TikTok | `maman_kaloga` / `farashop825` (from her Fara Shop promo flyer): confirm |
+| Displayed phone | `+221 77 764 12 45` (from the flyer): confirm |
+| Facebook / Snapchat links | empty |
 | **Wave receiving number and name** | empty: customers are told the number will be given at confirmation |
 | **Orange Money receiving number and name** | empty |
 | Cash on delivery: offered? In which zones? | enabled **(orig.)**: confirm |
@@ -38,6 +40,22 @@ Nothing below has been invented in the code. Every business fact is either taken
 | What "Ensembles chez Cathy" is (partner boutique?) | unknown: legal notice placeholder |
 
 ## C. Content
+
+### Her current products (added 25 November 2026, from her photos)
+| Product | To provide |
+|---|---|
+| Huile de parfum en roll-on | **real price**, volume (ml), list of scents (one variant per scent if prices differ) |
+| Graisse de chameau du Sahara marocain (Afrique Soap) | **real price**, jar size, usage advice |
+| Savon hammam (savon noir beldi) | **real price**, weight |
+| Savon Nila fleur | **real price**, weight / composition |
+| Thon à l’huile végétale Aguilla | **real price**, net weight |
+| Fromage Les Enfants, 96 portions | **real price**, net weight |
+
+- ☐ Prices shown today are **placeholders** (2 500 / 3 000 / 2 000 / 1 500 / 1 000 / 6 500 FCFA), each labelled "prix de démonstration" on the product page. Replace them in `src/data/shop/catalog.ts` (or in the admin after launch), with real stock levels (currently 10 each), then set `is_demo` to `false`.
+- ☐ The flyer's second number, **+221 623 87 24 17**, does not look like a valid Senegalese number (9 digits starting with 6). It is **not** on the site; confirm it before adding it.
+- ☐ Food products (thon, fromage): check what must be shown for food sold online (best-before date, origin, net weight, allergens) and how they are stored and delivered.
+- ☐ Original photos are kept in `content/product-photos/`; `node scripts/prepare-product-photos.mjs` regenerates the site images.
+
 
 - ☐ Real products with real photos, prices and stock (CSV import available).
 - ☐ Delete the demonstration catalogue (Réglages › Catalogue de démonstration).

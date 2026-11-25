@@ -116,7 +116,7 @@ export default function Catalog({ kind }: { kind: 'all' | 'category' | 'collecti
   if ((kind === 'category' && !category) || (kind === 'collection' && !collection)) return <NotFound />;
 
   const title = category?.name ?? collection?.name ?? (filters.q ? `Résultats pour « ${filters.q} »` : 'La boutique');
-  const description = category?.description ?? collection?.description ?? 'Toute la sélection Byamashop : robes et tapis de prière, parfums, friperie, ensembles, produits du Maroc et produits importés.';
+  const description = category?.description ?? collection?.description ?? 'Toute la sélection Byamashop : huiles de parfum, soins du Maroc et épicerie.';
   const path = kind === 'category' ? `/categorie/${slug}` : kind === 'collection' ? `/collections/${slug}` : '/boutique';
   const visible = results.slice(0, page * PAGE_SIZE);
   const activeCount = [filters.inStock, filters.onSale, filters.minPrice != null || filters.maxPrice != null].filter(Boolean).length + (filters.sizes?.length ?? 0) + (filters.colors?.length ?? 0);

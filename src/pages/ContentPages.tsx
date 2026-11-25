@@ -66,7 +66,7 @@ export function AboutPage() {
       <Seo title="À propos" path="/a-propos" description={s.about.slice(0, 160)} />
       <section className="page-hero">
         <div className="container story">
-          <div className="story-media"><img src="/demo/editorial/story.svg" alt="" width={800} height={1000} /></div>
+          <div className="story-media"><img src="/products/collage-boutique.webp" alt="" width={800} height={1000} /></div>
           <div className="story-copy">
             <p className="eyebrow">À propos</p>
             <h1>{s.business_name}, <em className="accent-italic">{s.tagline.toLowerCase()}</em></h1>

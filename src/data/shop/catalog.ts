@@ -6,9 +6,9 @@
  * (poids, contenance, composition) est marqué « à préciser ».
  *
  * PRIX : communiqués par la boutique le 27 novembre 2026 (unité, douzaine, lots, sacs).
- *   Le message « 5 kg 6000f / 20 kg 20.000f » ne nommait pas le produit : il est attribué
- *   au savon hammam (seul produit vendu en sac, et le seul sans autre prix) — à confirmer.
- * ⚠️ STOCKS PROVISOIRES : 10 par format, en attendant les vrais stocks.
+ *   « 5 kg 6000f / 20 kg 20.000f » = savon hammam (confirmé par la boutique).
+ *   Thon : vendu uniquement par lots de 3, 6 ou 12 ; on peut commander plusieurs lots.
+ * STOCKS : 10 par format (choix de la boutique, à ajuster plus tard).
  */
 import type { Category, Collection, Product, ProductImage, ProductVariant, ProductWithRelations } from '../../lib/types.ts';
 import { demoId } from '../demo/ids.ts';
@@ -89,8 +89,8 @@ const SPECS: Spec[] = [
     formats: [{ label: 'Lot de 3 boîtes', price: 1500 }, { label: 'Lot de 6 boîtes', price: 2500 }, { label: 'Douzaine (12 boîtes)', price: 4800 }], formatName: 'Quantité',
     photo: 'thon-aguilla', imageAlt: 'Boîte de thon Aguilla à l’huile végétale',
     short: 'Thon à l’huile végétale, par lot de 3, 6 ou 12 boîtes.',
-    description: 'Thon à l’huile végétale de la marque Aguilla, en boîte.',
-    details: 'Marque : Aguilla\nPoids net : à préciser par la boutique',
+    description: 'Thon à l’huile végétale de la marque Aguilla, en boîte.\n\nVendu uniquement par lots de 3, 6 ou 12 boîtes. Pour plus de boîtes, choisissez la douzaine et augmentez la quantité : 2 douzaines, 3 douzaines…',
+    details: 'Marque : Aguilla\nVente par lots : 3, 6 ou 12 boîtes (pas à l’unité)\nPoids net : à préciser par la boutique',
     tags: ['thon', 'épicerie', 'conserve'],
   },
   {

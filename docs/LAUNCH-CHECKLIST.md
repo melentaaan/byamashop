@@ -46,12 +46,12 @@ Nothing below has been invented in the code. Every business fact is either taken
 |---|---|---|
 | Huile de parfum en roll-on | 1 500 single · 13 500 dozen | volume (ml), list of scents |
 | Graisse de chameau (Afrique Soap) | 2 000 single · 20 000 dozen | jar size, usage advice |
-| Savon hammam (savon noir beldi) | 6 000 for 5 kg · 20 000 for 20 kg | **confirm**: her message didn't name the product, it was assigned to the soap (the only product sold by the bag) |
+| Savon hammam (savon noir beldi) | 6 000 for 5 kg · 20 000 for 20 kg | confirmed 27 Nov. |
 | Savon Nila fleur | 1 500 single · 11 000 dozen | weight, composition |
-| Thon Aguilla | 1 500 for 3 · 2 500 for 6 · 4 800 for 12 | net weight; can a single tin be bought? |
+| Thon Aguilla | 1 500 for 3 · 2 500 for 6 · 4 800 for 12 | net weight. Sold only in packs of 3, 6 or 12 (several dozens allowed via quantity) |
 | Fromage Les Enfants, 96 portions | 8 500 | net weight |
 
-- ☐ **Stock** is a placeholder (10 per format): enter real stock in the admin.
+- ☐ **Stock**: 10 per format for now, at the shop's choice. Update it in the admin when known.
 - ☐ The flyer's second number, **+221 623 87 24 17**, does not look like a valid Senegalese number. It is **not** on the site; confirm it first.
 - ☐ Food products (thon, fromage): check the mandatory online information (best-before date, origin, net weight, allergens), and how they are stored and delivered.
 - ☐ Original photos are kept in `content/product-photos/`; `node scripts/prepare-product-photos.mjs` regenerates the site images.

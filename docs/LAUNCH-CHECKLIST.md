@@ -41,19 +41,19 @@ Nothing below has been invented in the code. Every business fact is either taken
 
 ## C. Content
 
-### Her current products (added 25 November 2026, from her photos)
-| Product | To provide |
-|---|---|
-| Huile de parfum en roll-on | **real price**, volume (ml), list of scents (one variant per scent if prices differ) |
-| Graisse de chameau du Sahara marocain (Afrique Soap) | **real price**, jar size, usage advice |
-| Savon hammam (savon noir beldi) | **real price**, weight |
-| Savon Nila fleur | **real price**, weight / composition |
-| Thon à l’huile végétale Aguilla | **real price**, net weight |
-| Fromage Les Enfants, 96 portions | **real price**, net weight |
+### Her current products (photos 25 Nov., prices 27 Nov. 2026)
+| Product | Prices on the site | Still to provide |
+|---|---|---|
+| Huile de parfum en roll-on | 1 500 single · 13 500 dozen | volume (ml), list of scents |
+| Graisse de chameau (Afrique Soap) | 2 000 single · 20 000 dozen | jar size, usage advice |
+| Savon hammam (savon noir beldi) | 6 000 for 5 kg · 20 000 for 20 kg | **confirm**: her message didn't name the product, it was assigned to the soap (the only product sold by the bag) |
+| Savon Nila fleur | 1 500 single · 11 000 dozen | weight, composition |
+| Thon Aguilla | 1 500 for 3 · 2 500 for 6 · 4 800 for 12 | net weight; can a single tin be bought? |
+| Fromage Les Enfants, 96 portions | 8 500 | net weight |
 
-- ☐ Prices shown today are **placeholders** (2 500 / 3 000 / 2 000 / 1 500 / 1 000 / 6 500 FCFA), each labelled "prix de démonstration" on the product page. Replace them in `src/data/shop/catalog.ts` (or in the admin after launch), with real stock levels (currently 10 each), then set `is_demo` to `false`.
-- ☐ The flyer's second number, **+221 623 87 24 17**, does not look like a valid Senegalese number (9 digits starting with 6). It is **not** on the site; confirm it before adding it.
-- ☐ Food products (thon, fromage): check what must be shown for food sold online (best-before date, origin, net weight, allergens) and how they are stored and delivered.
+- ☐ **Stock** is a placeholder (10 per format): enter real stock in the admin.
+- ☐ The flyer's second number, **+221 623 87 24 17**, does not look like a valid Senegalese number. It is **not** on the site; confirm it first.
+- ☐ Food products (thon, fromage): check the mandatory online information (best-before date, origin, net weight, allergens), and how they are stored and delivered.
 - ☐ Original photos are kept in `content/product-photos/`; `node scripts/prepare-product-photos.mjs` regenerates the site images.
 
 

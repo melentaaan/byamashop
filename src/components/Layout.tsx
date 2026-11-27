@@ -119,7 +119,7 @@ function Header() {
       {isDemoMode && (
         <div className="demo-banner" role="note">
           <strong>Site de démonstration</strong>
-          <span className="hide-mobile"> — produits et prix fictifs ; les commandes restent dans ce navigateur et ne sont pas transmises à la boutique.</span>
+          <span className="hide-mobile"> — les commandes passées ici restent dans ce navigateur et ne sont pas transmises à la boutique.</span>
           <span className="show-mobile"> · commandes non transmises</span>
         </div>
       )}

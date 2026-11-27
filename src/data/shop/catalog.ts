@@ -5,10 +5,10 @@
  * ne reprennent que ce qui figure sur les étiquettes et les photos ; tout le reste
  * (poids, contenance, composition) est marqué « à préciser ».
  *
- * ⚠️ PRIX ET STOCKS PROVISOIRES : la boutique n'a pas encore communiqué ses prix.
- * Les montants ci-dessous servent uniquement à la démonstration (is_demo = true,
- * mention « prix de démonstration » sur la fiche). À remplacer par les vrais prix,
- * puis passer is_demo à false.
+ * PRIX : communiqués par la boutique le 27 novembre 2026 (unité, douzaine, lots, sacs).
+ *   Le message « 5 kg 6000f / 20 kg 20.000f » ne nommait pas le produit : il est attribué
+ *   au savon hammam (seul produit vendu en sac, et le seul sans autre prix) — à confirmer.
+ * ⚠️ STOCKS PROVISOIRES : 10 par format, en attendant les vrais stocks.
  */
 import type { Category, Collection, Product, ProductImage, ProductVariant, ProductWithRelations } from '../../lib/types.ts';
 import { demoId } from '../demo/ids.ts';
@@ -35,8 +35,10 @@ interface Spec {
   slug: string;
   name: string;
   cat: string;
-  /** PRIX PROVISOIRE (démonstration) */
-  price: number;
+  /** Formats de vente et prix (FCFA), tels que communiqués par la boutique */
+  formats: { label: string; price: number }[];
+  /** Nom du choix affiché sur la fiche (« Format », « Quantité »…) */
+  formatName?: string;
   photo: string;
   imageAlt: string;
   short: string;
@@ -47,15 +49,17 @@ interface Spec {
 
 const SPECS: Spec[] = [
   {
-    slug: 'huile-de-parfum-roll-on', name: 'Huile de parfum en roll-on', cat: 'parfums', price: 2500,
+    slug: 'huile-de-parfum-roll-on', name: 'Huile de parfum en roll-on', cat: 'parfums',
+    formats: [{ label: 'À l’unité', price: 1500 }, { label: 'Douzaine (12 flacons)', price: 13500 }],
     photo: 'huile-de-parfum', imageAlt: 'Flacons roll-on d’huile de parfum à bouchon noir, étiquetés par senteur',
-    short: 'Huile parfumée en flacon roll-on, plusieurs senteurs.',
+    short: 'Huile parfumée en roll-on, à l’unité ou à la douzaine.',
     description: 'Des huiles de parfum en flacon roll-on en verre, faciles à glisser dans un sac. Quelques touches suffisent sur les poignets ou dans le cou.\n\nPlusieurs senteurs sont proposées selon les arrivages : demandez-nous la liste du moment sur WhatsApp.',
     details: 'Contenance : à préciser par la boutique\nSenteurs : selon arrivage, liste sur demande',
     tags: ['parfum', 'huile', 'roll-on'],
   },
   {
-    slug: 'graisse-de-chameau', name: 'Graisse de chameau du Sahara marocain', cat: 'produits-du-maroc', price: 3000,
+    slug: 'graisse-de-chameau', name: 'Graisse de chameau du Sahara marocain', cat: 'produits-du-maroc',
+    formats: [{ label: 'À l’unité', price: 2000 }, { label: 'Douzaine (12 pots)', price: 20000 }],
     photo: 'graisse-de-chameau', imageAlt: 'Pots en verre de graisse de chameau du Sahara marocain, marque Afrique Soap',
     short: 'En pot de verre, marque Afrique Soap.',
     description: 'Graisse de chameau en pot de verre à couvercle doré, présentée sur son étiquette comme « Graisse de chameau du Sahara marocain » (marque Afrique Soap). Un produit traditionnel de soin.',
@@ -63,15 +67,17 @@ const SPECS: Spec[] = [
     tags: ['soin', 'maroc', 'graisse de chameau'],
   },
   {
-    slug: 'savon-hammam-beldi', name: 'Savon hammam (savon noir beldi)', cat: 'produits-du-maroc', price: 2000,
+    slug: 'savon-hammam-beldi', name: 'Savon hammam (savon noir beldi)', cat: 'produits-du-maroc',
+    formats: [{ label: 'Sac de 5 kg', price: 6000 }, { label: 'Sac de 20 kg', price: 20000 }], formatName: 'Poids',
     photo: 'savon-hammam-beldi', imageAlt: 'Savon noir beldi à l’huile d’olive dans son sachet',
-    short: 'Savon noir beldi à l’huile d’olive, en sachet.',
+    short: 'Savon noir beldi à l’huile d’olive, en sac de 5 ou 20 kg.',
     description: 'Le savon noir du hammam, à la texture pâteuse traditionnelle, présenté en sachet. L’emballage indique « Savon Beldi » et un extrait d’huile d’olive.',
-    details: 'Poids : à préciser par la boutique',
+    details: 'Vendu en sac de 5 kg ou de 20 kg',
     tags: ['savon', 'hammam', 'beldi', 'maroc'],
   },
   {
-    slug: 'savon-nila-fleur', name: 'Savon Nila fleur', cat: 'produits-du-maroc', price: 1500,
+    slug: 'savon-nila-fleur', name: 'Savon Nila fleur', cat: 'produits-du-maroc',
+    formats: [{ label: 'À l’unité', price: 1500 }, { label: 'Douzaine (12 savons)', price: 11000 }],
     photo: 'savon-nila-fleur', imageAlt: 'Deux savons bleus en forme de rose dans un sachet transparent noué de raphia',
     short: 'Savon bleu en forme de rose, noué de raphia.',
     description: 'Un savon bleu moulé en forme de fleur, présenté dans un sachet transparent noué de raphia. Joli à offrir comme à utiliser au quotidien.',
@@ -79,15 +85,17 @@ const SPECS: Spec[] = [
     tags: ['savon', 'nila', 'cadeau'],
   },
   {
-    slug: 'thon-aguilla-huile-vegetale', name: 'Thon à l’huile végétale Aguilla', cat: 'epicerie', price: 1000,
+    slug: 'thon-aguilla-huile-vegetale', name: 'Thon à l’huile végétale Aguilla', cat: 'epicerie',
+    formats: [{ label: 'Lot de 3 boîtes', price: 1500 }, { label: 'Lot de 6 boîtes', price: 2500 }, { label: 'Douzaine (12 boîtes)', price: 4800 }], formatName: 'Quantité',
     photo: 'thon-aguilla', imageAlt: 'Boîte de thon Aguilla à l’huile végétale',
-    short: 'Boîte de thon à l’huile végétale, marque Aguilla.',
+    short: 'Thon à l’huile végétale, par lot de 3, 6 ou 12 boîtes.',
     description: 'Thon à l’huile végétale de la marque Aguilla, en boîte.',
     details: 'Marque : Aguilla\nPoids net : à préciser par la boutique',
     tags: ['thon', 'épicerie', 'conserve'],
   },
   {
-    slug: 'fromage-les-enfants-96-portions', name: 'Fromage Les Enfants, 96 portions', cat: 'epicerie', price: 6500,
+    slug: 'fromage-les-enfants-96-portions', name: 'Fromage Les Enfants, 96 portions', cat: 'epicerie',
+    formats: [{ label: 'Boîte de 96 portions', price: 8500 }],
     photo: 'fromage-les-enfants', imageAlt: 'Boîte de fromage Les Enfants Original, 96 portions',
     short: 'Boîte de 96 portions, recette Original.',
     description: 'Fromage en portions de la marque Les Enfants, recette Original, en boîte de 96 portions.',
@@ -109,35 +117,37 @@ export const shopProducts: ProductWithRelations[] = SPECS.map((s, i) => {
     short_description: s.short,
     description: s.description,
     details: s.details,
-    price: s.price,
+    price: Math.min(...s.formats.map((f) => f.price)),
     compare_at_price: null,
     status: 'published',
     is_featured: true,
     is_new: false,
     condition_note: null,
     tags: s.tags,
-    option1_name: 'Taille',
+    option1_name: s.formatName ?? 'Format',
     option2_name: 'Couleur',
     seo_title: null,
     seo_description: null,
     sort_order: i,
-    is_demo: true, // prix provisoires : voir l'en-tête du fichier
+    is_demo: false, // vrais produits de la boutique (non supprimés avec le contenu de démonstration)
     published_at: TIMESTAMP,
     created_at: new Date(Date.parse(TIMESTAMP) + i * 60_000).toISOString(),
     updated_at: TIMESTAMP,
   };
-  const variants: ProductVariant[] = [{
-    id: demoId(`variant:${s.slug}:-:-`),
+  // un seul format : pas de choix affiché ; sinon, une variante par format avec son prix
+  const single = s.formats.length === 1;
+  const variants: ProductVariant[] = s.formats.map((f, position) => ({
+    id: demoId(`variant:${s.slug}:${single ? '-' : f.label}:-`),
     product_id: id,
     sku: null,
-    option1: null,
+    option1: single ? null : f.label,
     option2: null,
     color_hex: null,
-    price_override: null,
+    price_override: f.price === product.price ? null : f.price,
     stock: 10, // stock provisoire
     is_active: true,
-    position: 0,
-  }];
+    position,
+  }));
   const images: ProductImage[] = [{
     id: demoId(`image:${s.slug}:1`),
     product_id: id,
@@ -176,6 +186,6 @@ export const shopCollections: Collection[] = [
   is_featured: true,
   is_published: true,
   sort_order: i,
-  is_demo: true,
+  is_demo: false,
   product_ids: c.product_ids.map(pid),
 }));

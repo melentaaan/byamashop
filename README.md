@@ -73,7 +73,7 @@ node scripts/build-raster-assets.mjs # og-image.png and PNG icons
 ```
 
 **Two catalogues:**
-- `src/data/shop/catalog.ts`: the shop's real products and photos, with **placeholder prices for now**. The demo site, the seed and the share previews use it.
+- `src/data/shop/catalog.ts`: the shop's real products, photos and prices (stock is still a placeholder). The demo site, the seed and the share previews use it.
 - `src/data/demo/catalog.ts`: 34 illustrated, fictional products used as the test fixture (`VITE_DEMO_CATALOG=illustrated`).
 
 `src/data/catalog.ts` chooses between them.

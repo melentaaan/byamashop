@@ -1238,29 +1238,35 @@ on conflict (id) do nothing;
 insert into public.products (id, slug, name, category_id, short_description, description, details, price, compare_at_price,
     status, is_featured, is_new, condition_note, tags, option1_name, option2_name, sort_order, is_demo, published_at, created_at) values
 
-('594c9757-295e-4c6c-a4a1-cc258aca876a', 'huile-de-parfum-roll-on', 'Huile de parfum en roll-on', '82fa91c5-8e37-4be8-a486-67c7f90a1daa', 'Huile parfumée en flacon roll-on, plusieurs senteurs.', 'Des huiles de parfum en flacon roll-on en verre, faciles à glisser dans un sac. Quelques touches suffisent sur les poignets ou dans le cou.
+('594c9757-295e-4c6c-a4a1-cc258aca876a', 'huile-de-parfum-roll-on', 'Huile de parfum en roll-on', '82fa91c5-8e37-4be8-a486-67c7f90a1daa', 'Huile parfumée en roll-on, à l’unité ou à la douzaine.', 'Des huiles de parfum en flacon roll-on en verre, faciles à glisser dans un sac. Quelques touches suffisent sur les poignets ou dans le cou.
 
 Plusieurs senteurs sont proposées selon les arrivages : demandez-nous la liste du moment sur WhatsApp.', 'Contenance : à préciser par la boutique
-Senteurs : selon arrivage, liste sur demande', 2500, null, 'published', true, false, null, array['parfum', 'huile', 'roll-on']::text[], 'Taille', 'Couleur', 0, true, '2026-11-25T09:00:00.000Z', '2026-11-25T09:00:00.000Z'),
+Senteurs : selon arrivage, liste sur demande', 1500, null, 'published', true, false, null, array['parfum', 'huile', 'roll-on']::text[], 'Format', 'Couleur', 0, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:00:00.000Z'),
 ('e2fc4249-861e-4d8c-8b57-d10f7ca3621a', 'graisse-de-chameau', 'Graisse de chameau du Sahara marocain', '3f60feaa-a957-4603-b8ac-e30814709cb1', 'En pot de verre, marque Afrique Soap.', 'Graisse de chameau en pot de verre à couvercle doré, présentée sur son étiquette comme « Graisse de chameau du Sahara marocain » (marque Afrique Soap). Un produit traditionnel de soin.', 'Marque : Afrique Soap
 Contenance : à préciser par la boutique
-Conseils d’utilisation : à préciser par la boutique', 3000, null, 'published', true, false, null, array['soin', 'maroc', 'graisse de chameau']::text[], 'Taille', 'Couleur', 1, true, '2026-11-25T09:00:00.000Z', '2026-11-25T09:01:00.000Z'),
-('a7ca6e8e-50a8-496b-8d45-a78cac8d7cd1', 'savon-hammam-beldi', 'Savon hammam (savon noir beldi)', '3f60feaa-a957-4603-b8ac-e30814709cb1', 'Savon noir beldi à l’huile d’olive, en sachet.', 'Le savon noir du hammam, à la texture pâteuse traditionnelle, présenté en sachet. L’emballage indique « Savon Beldi » et un extrait d’huile d’olive.', 'Poids : à préciser par la boutique', 2000, null, 'published', true, false, null, array['savon', 'hammam', 'beldi', 'maroc']::text[], 'Taille', 'Couleur', 2, true, '2026-11-25T09:00:00.000Z', '2026-11-25T09:02:00.000Z'),
-('ae13f24d-0333-4a28-9629-b2f397c98ec6', 'savon-nila-fleur', 'Savon Nila fleur', '3f60feaa-a957-4603-b8ac-e30814709cb1', 'Savon bleu en forme de rose, noué de raphia.', 'Un savon bleu moulé en forme de fleur, présenté dans un sachet transparent noué de raphia. Joli à offrir comme à utiliser au quotidien.', 'Composition et poids : à préciser par la boutique', 1500, null, 'published', true, false, null, array['savon', 'nila', 'cadeau']::text[], 'Taille', 'Couleur', 3, true, '2026-11-25T09:00:00.000Z', '2026-11-25T09:03:00.000Z'),
-('0c1f2357-7051-4ce8-b4f7-42f1c853bcca', 'thon-aguilla-huile-vegetale', 'Thon à l’huile végétale Aguilla', '319841b9-03f1-4e6a-a842-9f9befce7974', 'Boîte de thon à l’huile végétale, marque Aguilla.', 'Thon à l’huile végétale de la marque Aguilla, en boîte.', 'Marque : Aguilla
-Poids net : à préciser par la boutique', 1000, null, 'published', true, false, null, array['thon', 'épicerie', 'conserve']::text[], 'Taille', 'Couleur', 4, true, '2026-11-25T09:00:00.000Z', '2026-11-25T09:04:00.000Z'),
+Conseils d’utilisation : à préciser par la boutique', 2000, null, 'published', true, false, null, array['soin', 'maroc', 'graisse de chameau']::text[], 'Format', 'Couleur', 1, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:01:00.000Z'),
+('a7ca6e8e-50a8-496b-8d45-a78cac8d7cd1', 'savon-hammam-beldi', 'Savon hammam (savon noir beldi)', '3f60feaa-a957-4603-b8ac-e30814709cb1', 'Savon noir beldi à l’huile d’olive, en sac de 5 ou 20 kg.', 'Le savon noir du hammam, à la texture pâteuse traditionnelle, présenté en sachet. L’emballage indique « Savon Beldi » et un extrait d’huile d’olive.', 'Vendu en sac de 5 kg ou de 20 kg', 6000, null, 'published', true, false, null, array['savon', 'hammam', 'beldi', 'maroc']::text[], 'Poids', 'Couleur', 2, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:02:00.000Z'),
+('ae13f24d-0333-4a28-9629-b2f397c98ec6', 'savon-nila-fleur', 'Savon Nila fleur', '3f60feaa-a957-4603-b8ac-e30814709cb1', 'Savon bleu en forme de rose, noué de raphia.', 'Un savon bleu moulé en forme de fleur, présenté dans un sachet transparent noué de raphia. Joli à offrir comme à utiliser au quotidien.', 'Composition et poids : à préciser par la boutique', 1500, null, 'published', true, false, null, array['savon', 'nila', 'cadeau']::text[], 'Format', 'Couleur', 3, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:03:00.000Z'),
+('0c1f2357-7051-4ce8-b4f7-42f1c853bcca', 'thon-aguilla-huile-vegetale', 'Thon à l’huile végétale Aguilla', '319841b9-03f1-4e6a-a842-9f9befce7974', 'Thon à l’huile végétale, par lot de 3, 6 ou 12 boîtes.', 'Thon à l’huile végétale de la marque Aguilla, en boîte.', 'Marque : Aguilla
+Poids net : à préciser par la boutique', 1500, null, 'published', true, false, null, array['thon', 'épicerie', 'conserve']::text[], 'Quantité', 'Couleur', 4, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:04:00.000Z'),
 ('ee719d27-6c21-4614-8279-aa197f0e28b6', 'fromage-les-enfants-96-portions', 'Fromage Les Enfants, 96 portions', '319841b9-03f1-4e6a-a842-9f9befce7974', 'Boîte de 96 portions, recette Original.', 'Fromage en portions de la marque Les Enfants, recette Original, en boîte de 96 portions.', 'Marque : Les Enfants
 Contenu : 96 portions
-Poids net : à préciser par la boutique', 6500, null, 'published', true, false, null, array['fromage', 'épicerie']::text[], 'Taille', 'Couleur', 5, true, '2026-11-25T09:00:00.000Z', '2026-11-25T09:05:00.000Z')
+Poids net : à préciser par la boutique', 8500, null, 'published', true, false, null, array['fromage', 'épicerie']::text[], 'Format', 'Couleur', 5, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:05:00.000Z')
 on conflict (id) do nothing;
 
 insert into public.product_variants (id, product_id, sku, option1, option2, color_hex, price_override, stock, is_active, position) values
 
-('486f39e9-8b09-4eb6-8069-bda79c7852ec', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, null, null, null, null, 10, true, 0),
-('5c858f6b-2bd6-42b6-b0c2-0f19a31ad954', 'e2fc4249-861e-4d8c-8b57-d10f7ca3621a', null, null, null, null, null, 10, true, 0),
-('6210d0e8-deb1-493d-8c39-3f6e2db85683', 'a7ca6e8e-50a8-496b-8d45-a78cac8d7cd1', null, null, null, null, null, 10, true, 0),
-('a32e5d5f-0afd-4b32-960d-9c0d54d1c850', 'ae13f24d-0333-4a28-9629-b2f397c98ec6', null, null, null, null, null, 10, true, 0),
-('a9ba8b95-2407-4e36-aefd-80df561f47d0', '0c1f2357-7051-4ce8-b4f7-42f1c853bcca', null, null, null, null, null, 10, true, 0),
+('12135eea-4198-421d-8a3f-8a3c26e9630f', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', null, null, null, 10, true, 0),
+('40188027-b53c-4acc-9e15-e8b144e4db9e', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', null, null, 13500, 10, true, 1),
+('c85e6c08-b1cd-461d-8976-94bae5fefff7', 'e2fc4249-861e-4d8c-8b57-d10f7ca3621a', null, 'À l’unité', null, null, null, 10, true, 0),
+('e7a0c6db-4969-40c0-bd0f-5f45ca4c994a', 'e2fc4249-861e-4d8c-8b57-d10f7ca3621a', null, 'Douzaine (12 pots)', null, null, 20000, 10, true, 1),
+('9a7fdf78-aead-4679-8aaa-26e6836d2177', 'a7ca6e8e-50a8-496b-8d45-a78cac8d7cd1', null, 'Sac de 5 kg', null, null, null, 10, true, 0),
+('7af466a3-f7e2-45d0-9f4c-0ca9dec03f7e', 'a7ca6e8e-50a8-496b-8d45-a78cac8d7cd1', null, 'Sac de 20 kg', null, null, 20000, 10, true, 1),
+('a9d467f4-6591-4a01-9e1a-de76003215fb', 'ae13f24d-0333-4a28-9629-b2f397c98ec6', null, 'À l’unité', null, null, null, 10, true, 0),
+('d770a777-d2ab-40a8-bce0-2bbdd4a7ff3e', 'ae13f24d-0333-4a28-9629-b2f397c98ec6', null, 'Douzaine (12 savons)', null, null, 11000, 10, true, 1),
+('3a7fb052-1cb4-4e29-aba8-a8046c37a96b', '0c1f2357-7051-4ce8-b4f7-42f1c853bcca', null, 'Lot de 3 boîtes', null, null, null, 10, true, 0),
+('e1d11633-cd2c-4578-88a1-4e7dcf26bcea', '0c1f2357-7051-4ce8-b4f7-42f1c853bcca', null, 'Lot de 6 boîtes', null, null, 2500, 10, true, 1),
+('462ab39e-5a80-4f63-8968-15fc99783029', '0c1f2357-7051-4ce8-b4f7-42f1c853bcca', null, 'Douzaine (12 boîtes)', null, null, 4800, 10, true, 2),
 ('7db63ebd-245d-4e92-9de0-b8476ed38fc4', 'ee719d27-6c21-4614-8279-aa197f0e28b6', null, null, null, null, null, 10, true, 0)
 on conflict (id) do nothing;
 
@@ -1276,9 +1282,9 @@ on conflict (id) do nothing;
 
 insert into public.collections (id, slug, name, description, image_url, is_featured, is_published, sort_order, is_demo) values
 
-('265405e2-a9d3-4343-b8d6-cbe865979e79', 'rituel-hammam', 'Rituel hammam', 'Savon noir beldi, savon Nila et graisse de chameau pour un moment de soin à la maison.', '/products/graisse-de-chameau-collection.webp', true, true, 0, true),
-('acea98c5-afe1-4d98-b1ca-7de7e61a91fa', 'idees-cadeaux', 'Idées cadeaux', 'Huiles de parfum et savons fleurs, faciles à offrir.', '/products/huile-de-parfum-collection.webp', true, true, 1, true),
-('ce7de3da-dcd1-41d3-a322-0c6c718da735', 'epicerie-du-quotidien', 'L’épicerie du quotidien', 'Thon et fromage en portions pour la maison.', '/products/thon-aguilla-collection.webp', true, true, 2, true)
+('265405e2-a9d3-4343-b8d6-cbe865979e79', 'rituel-hammam', 'Rituel hammam', 'Savon noir beldi, savon Nila et graisse de chameau pour un moment de soin à la maison.', '/products/graisse-de-chameau-collection.webp', true, true, 0, false),
+('acea98c5-afe1-4d98-b1ca-7de7e61a91fa', 'idees-cadeaux', 'Idées cadeaux', 'Huiles de parfum et savons fleurs, faciles à offrir.', '/products/huile-de-parfum-collection.webp', true, true, 1, false),
+('ce7de3da-dcd1-41d3-a322-0c6c718da735', 'epicerie-du-quotidien', 'L’épicerie du quotidien', 'Thon et fromage en portions pour la maison.', '/products/thon-aguilla-collection.webp', true, true, 2, false)
 on conflict (id) do nothing;
 
 insert into public.collection_products (collection_id, product_id, position) values

@@ -8,7 +8,7 @@ Every result below was **actually executed** in this environment. Anything not e
 | Suite | Command | Result |
 |---|---|---|
 | Type-check + production build | `npm run build` | ✅ passes |
-| Unit tests (Vitest) | `npm test` | ✅ **33 / 33** |
+| Unit tests (Vitest) | `npm test` | ✅ **36 / 36** |
 | Database tests on real PostgreSQL 16 | `npm run test:db` | ✅ **23 / 23** |
 | End-to-end browser tests (Playwright, desktop 1366 px + Pixel 7) | `npx playwright test` | ✅ **37 / 37** |
 | Accessibility (axe-core, WCAG 2 A/AA, serious and critical violations) on 7 pages × 2 viewports | included above | ✅ 0 violations |
@@ -50,7 +50,8 @@ The site now shows the shop's 6 real products. The automated suites run on the 3
 
 The real-catalogue build was checked separately with a browser script, at desktop 1440 px and Pixel 7 size:
 - home, category, product and About pages: 0 serious or critical axe violations, no horizontal scroll, no console errors;
-- a Wave order placed: 2 500 + 1 500 delivery = 4 000 FCFA, status "Paiement en attente".
+- 25 Nov: a Wave order placed (2 500 + 1 500 delivery = 4 000 FCFA), status "Paiement en attente";
+- 27 Nov, real prices: an order with one perfume (single), tuna (pack of 6) and soap (20 kg bag): 1 500 + 2 500 + 20 000 + 1 500 delivery = 25 500 FCFA. The unit test `shop-catalog` pins every price she gave.
 
 ## 2. What the database tests prove
 

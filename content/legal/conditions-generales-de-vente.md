@@ -63,8 +63,9 @@ Le Client peut contacter le Vendeur par WhatsApp au {{whatsapp}} pour poser des 
 Les moyens de paiement acceptés sont :
 
 - **Wave** ;
-- **Orange Money** ;
-- **paiement à la livraison** (en espèces), lorsque cette option est proposée pour la zone choisie.
+- **Orange Money**.
+
+Le paiement à la livraison n'est pas proposé : la commande est réglée par Wave ou Orange Money avant son expédition.
 
 Les paiements par Wave et Orange Money sont **vérifiés et confirmés manuellement** par le Vendeur ; ils ne sont pas validés automatiquement par le Site. **Le paiement n'est considéré comme reçu qu'une fois confirmé par le Vendeur.** Le Client doit indiquer sa référence de commande lors du paiement, ou la communiquer au Vendeur, afin de faciliter le rapprochement.
 

@@ -79,8 +79,6 @@ En cas d'acceptation :
 - **délai de remboursement** : [À COMPLÉTER : délai de remboursement après acceptation du retour, ex. 7 jours] ;
 - **montant remboursé** : [À COMPLÉTER : préciser si les frais de livraison sont inclus selon le motif du retour].
 
-Pour une commande payée à la livraison, le remboursement se fait [À COMPLÉTER : mode de remboursement pour les commandes payées en espèces].
-
 ## 6. Annulation d'une commande
 
 Vous pouvez demander l'annulation d'une commande tant qu'elle n'a pas été expédiée, en nous contactant avec votre référence de commande. Si vous avez déjà payé et que l'annulation est acceptée, le remboursement est effectué selon les modalités de la section 5.

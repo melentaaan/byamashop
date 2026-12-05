@@ -21,16 +21,15 @@ Nothing below has been invented in the code. Every business fact is either taken
 | Item | Current value |
 |---|---|
 | WhatsApp number | `221764091727` **(orig.)**: confirm |
-| Displayed phone | `+221 76 409 17 27` **(orig.)**: confirm |
+| Displayed phone | `+221 76 409 17 27`, original number, **confirmed** 5 Dec. 2026 |
 | Address | "Dakar, Sénégal" **(orig.)**: give the neighbourhood or pick-up point if any |
 | Contact e-mail | empty |
 | Opening hours | empty |
 | Instagram / TikTok | `maman_kaloga` / `farashop825` (from her Fara Shop promo flyer): confirm |
-| Displayed phone | `+221 77 764 12 45` (from the flyer): confirm |
 | Facebook / Snapchat links | empty |
 | **Wave receiving number and name** | empty: customers are told the number will be given at confirmation |
 | **Orange Money receiving number and name** | empty |
-| Cash on delivery: offered? In which zones? | enabled **(orig.)**: confirm |
+| Cash on delivery | **disabled**: the shop's decision, 5 Dec. 2026 |
 | Delivery zones and fees: Dakar 1 500, Pikine/Guédiawaye/Rufisque 2 000, Thiès/Mbour 3 000, other regions 4 000, pick-up free | **(orig.)**: confirm |
 | Delivery times: "Dakar 24 h", "régions 48–72 h" | **(orig.)**: confirm, these are displayed as indications |
 | Pick-up location and arrangements | to define |
@@ -52,7 +51,6 @@ Nothing below has been invented in the code. Every business fact is either taken
 | Fromage Les Enfants, 96 portions | 8 500 | net weight |
 
 - ☐ **Stock**: 10 per format for now, at the shop's choice. Update it in the admin when known.
-- ☐ The flyer's second number, **+221 623 87 24 17**, does not look like a valid Senegalese number. It is **not** on the site; confirm it first.
 - ☐ Food products (thon, fromage): check the mandatory online information (best-before date, origin, net weight, allergens), and how they are stored and delivered.
 - ☐ Original photos are kept in `content/product-photos/`; `node scripts/prepare-product-photos.mjs` regenerates the site images.
 

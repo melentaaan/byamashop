@@ -3,15 +3,16 @@ import { demoId } from './ids.ts';
 
 /**
  * Réglages initiaux. WhatsApp, adresse et frais de livraison proviennent du site d'origine
- * (products.js) ; le téléphone affiché, Instagram et TikTok proviennent de l'affiche
- * promotionnelle de la boutique (novembre 2026). À vérifier par la propriétaire avant le lancement.
+ * (products.js) ; Instagram et TikTok proviennent de l'affiche promotionnelle de la boutique
+ * (novembre 2026). Téléphone : numéro d'origine conservé (choix de la boutique, 5 déc. 2026).
+ * Paiement à la livraison : désactivé (choix de la boutique, 5 déc. 2026).
  */
 export const defaultSettings: StoreSettings = {
   business_name: 'Byamashop',
   tagline: 'Parfums, soins & belles trouvailles',
-  announcement: 'Livraison à Dakar et partout au Sénégal · Paiement Wave, Orange Money ou à la livraison',
+  announcement: 'Livraison à Dakar et partout au Sénégal · Paiement par Wave ou Orange Money',
   whatsapp: '221764091727',
-  phone: '+221 77 764 12 45',
+  phone: '+221 76 409 17 27',
   email: '',
   address: 'Dakar, Sénégal',
   opening_hours: '',
@@ -34,7 +35,7 @@ export const defaultSettings: StoreSettings = {
         "Envoyez le montant total par Orange Money en indiquant votre référence de commande. Votre paiement est validé dès que nous l'avons vérifié — vous recevez alors une confirmation.",
     },
     cash_on_delivery: {
-      enabled: true,
+      enabled: false, // pas de paiement à la livraison (choix de la boutique)
       account_number: '',
       account_name: '',
       payment_link: '',

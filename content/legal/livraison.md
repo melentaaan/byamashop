@@ -46,7 +46,7 @@ Nous vous contactons par téléphone ou WhatsApp pour confirmer la commande et o
 
 Le livreur vous contacte au numéro indiqué lors de la commande. Merci de veiller à ce que ce numéro soit joignable et que l'adresse soit précise (quartier, repères utiles).
 
-Si vous avez choisi le **paiement à la livraison**, prévoyez le montant exact en espèces lorsque c'est possible. [À COMPLÉTER : préciser si le paiement à la livraison peut aussi se faire par Wave ou Orange Money au moment de la remise]
+Le paiement à la livraison n'est pas proposé : votre commande est réglée par Wave ou Orange Money avant son envoi.
 
 [À COMPLÉTER : préciser si une autre personne peut réceptionner le colis à la place du client]
 

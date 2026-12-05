@@ -1240,8 +1240,10 @@ insert into public.products (id, slug, name, category_id, short_description, des
 
 ('594c9757-295e-4c6c-a4a1-cc258aca876a', 'huile-de-parfum-roll-on', 'Huile de parfum en roll-on', '82fa91c5-8e37-4be8-a486-67c7f90a1daa', 'Huile parfumée en roll-on, à l’unité ou à la douzaine.', 'Des huiles de parfum en flacon roll-on en verre, faciles à glisser dans un sac. Quelques touches suffisent sur les poignets ou dans le cou.
 
-Plusieurs senteurs sont proposées selon les arrivages : demandez-nous la liste du moment sur WhatsApp.', 'Contenance : à préciser par la boutique
-Senteurs : selon arrivage, liste sur demande', 1500, null, 'published', true, false, null, array['parfum', 'huile', 'roll-on']::text[], 'Format', 'Couleur', 0, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:00:00.000Z'),
+Choisissez votre senteur parmi onze inspirations, à l’unité ou à la douzaine.
+
+Nos huiles sont inspirées des parfums cités : elles ne sont ni fabriquées ni distribuées par les marques correspondantes, dont les noms servent uniquement à décrire la senteur.', 'Contenance : à préciser par la boutique
+Senteurs : 11 inspirations, au choix', 1500, null, 'published', true, false, null, array['parfum', 'huile', 'roll-on', 'senteur']::text[], 'Format', 'Senteur (inspirée de)', 0, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:00:00.000Z'),
 ('e2fc4249-861e-4d8c-8b57-d10f7ca3621a', 'graisse-de-chameau', 'Graisse de chameau du Sahara marocain', '3f60feaa-a957-4603-b8ac-e30814709cb1', 'En pot de verre, marque Afrique Soap.', 'Graisse de chameau en pot de verre à couvercle doré, présentée sur son étiquette comme « Graisse de chameau du Sahara marocain » (marque Afrique Soap). Un produit traditionnel de soin.', 'Marque : Afrique Soap
 Contenance : à préciser par la boutique
 Conseils d’utilisation : à préciser par la boutique', 2000, null, 'published', true, false, null, array['soin', 'maroc', 'graisse de chameau']::text[], 'Format', 'Couleur', 1, false, '2026-11-25T09:00:00.000Z', '2026-11-25T09:01:00.000Z'),
@@ -1259,8 +1261,28 @@ on conflict (id) do nothing;
 
 insert into public.product_variants (id, product_id, sku, option1, option2, color_hex, price_override, stock, is_active, position) values
 
-('12135eea-4198-421d-8a3f-8a3c26e9630f', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', null, null, null, 10, true, 0),
-('40188027-b53c-4acc-9e15-e8b144e4db9e', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', null, null, 13500, 10, true, 1),
+('0c5a67e0-2b42-4fc5-9232-5c22454f102f', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Le Male Elixir', null, null, 10, true, 0),
+('c69e7722-092a-4381-9f6f-d0ac4d845a43', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', '1 Million', null, null, 10, true, 1),
+('6c108dec-0f87-4295-b3be-5dc2edbccaf3', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Escada', null, null, 10, true, 2),
+('47069dc2-9dbb-46d7-a8a0-7ac8d3b9e635', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Allure Femme', null, null, 10, true, 3),
+('14a08bc3-a97f-4924-a2f2-49852a2bac26', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Miss Dior', null, null, 10, true, 4),
+('c7f6b399-7262-4ae8-90e3-69cbcfe2785a', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Kayali Vanille', null, null, 10, true, 5),
+('05eeb4c2-6613-451b-9615-c540e5f0b311', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Kayali Wedding', null, null, 10, true, 6),
+('d1471ceb-4280-4b9e-ad22-7955a2fe80a8', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Chanel N°5', null, null, 10, true, 7),
+('355c520e-1bc6-41c3-953a-e2789c5e887d', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Evidence', null, null, 10, true, 8),
+('38c5c01e-423c-4817-b1ea-4b30afe24549', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Mon Guerlain', null, null, 10, true, 9),
+('9db856a2-8e1c-4c8b-94b3-553899f2cd69', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'À l’unité', 'Kayali Pistachio', null, null, 10, true, 10),
+('28fbc957-6b2c-4ed2-bae5-1221654db05c', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Le Male Elixir', null, 13500, 10, true, 11),
+('feb526bb-5d52-4b5c-be17-dbc593f063c6', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', '1 Million', null, 13500, 10, true, 12),
+('971715ab-06a2-4592-8d45-617933f54320', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Escada', null, 13500, 10, true, 13),
+('1da0690d-d0d2-46b8-b886-510367ccfaae', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Allure Femme', null, 13500, 10, true, 14),
+('7f3e370e-1ae4-4375-aef9-b0e86a52e8c7', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Miss Dior', null, 13500, 10, true, 15),
+('ec96b4d2-81b4-4abb-8b85-7fcc87d2df7d', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Kayali Vanille', null, 13500, 10, true, 16),
+('cbe9b829-fc14-4470-9979-c0c7dbb88a6e', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Kayali Wedding', null, 13500, 10, true, 17),
+('a3d648e0-2141-4d85-bdf5-98da8b21f337', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Chanel N°5', null, 13500, 10, true, 18),
+('2fc370b5-e51a-4c88-ab36-79b7324523a2', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Evidence', null, 13500, 10, true, 19),
+('34bad0e1-88d1-4aa0-98a1-ca2bb6659262', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Mon Guerlain', null, 13500, 10, true, 20),
+('8a66bba1-0332-45e8-b4e6-bbd756e465ce', '594c9757-295e-4c6c-a4a1-cc258aca876a', null, 'Douzaine (12 flacons)', 'Kayali Pistachio', null, 13500, 10, true, 21),
 ('c85e6c08-b1cd-461d-8976-94bae5fefff7', 'e2fc4249-861e-4d8c-8b57-d10f7ca3621a', null, 'À l’unité', null, null, null, 10, true, 0),
 ('e7a0c6db-4969-40c0-bd0f-5f45ca4c994a', 'e2fc4249-861e-4d8c-8b57-d10f7ca3621a', null, 'Douzaine (12 pots)', null, null, 20000, 10, true, 1),
 ('9a7fdf78-aead-4679-8aaa-26e6836d2177', 'a7ca6e8e-50a8-496b-8d45-a78cac8d7cd1', null, 'Sac de 5 kg', null, null, null, 10, true, 0),

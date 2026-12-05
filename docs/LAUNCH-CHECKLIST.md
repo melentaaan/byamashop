@@ -43,7 +43,7 @@ Nothing below has been invented in the code. Every business fact is either taken
 ### Her current products (photos 25 Nov., prices 27 Nov. 2026)
 | Product | Prices on the site | Still to provide |
 |---|---|---|
-| Huile de parfum en roll-on | 1 500 single · 13 500 dozen | volume (ml), list of scents |
+| Huile de parfum en roll-on | 1 500 single · 13 500 dozen; 11 scents (list of 5 Dec.) | volume (ml); can a dozen mix several scents? |
 | Graisse de chameau (Afrique Soap) | 2 000 single · 20 000 dozen | jar size, usage advice |
 | Savon hammam (savon noir beldi) | 6 000 for 5 kg · 20 000 for 20 kg | confirmed 27 Nov. |
 | Savon Nila fleur | 1 500 single · 11 000 dozen | weight, composition |
@@ -51,6 +51,7 @@ Nothing below has been invented in the code. Every business fact is either taken
 | Fromage Les Enfants, 96 portions | 8 500 | net weight |
 
 - ☐ **Stock**: 10 per format for now, at the shop's choice. Update it in the admin when known.
+- ☐ **Perfume names**: the scents carry designer brand names (Dior, Chanel, Guerlain, Kayali, Paco Rabanne…). The site presents them as "Senteur (inspirée de)", with a note that the oils are not made by those brands. Have this checked by a legal professional; in case of doubt, rename the scents (e.g. "Vanille gourmande").
 - ☐ Food products (thon, fromage): check the mandatory online information (best-before date, origin, net weight, allergens), and how they are stored and delivered.
 - ☐ Original photos are kept in `content/product-photos/`; `node scripts/prepare-product-photos.mjs` regenerates the site images.
 

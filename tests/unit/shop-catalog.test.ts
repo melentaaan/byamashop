@@ -17,6 +17,15 @@ describe('catalogue de la boutique', () => {
     expect(priceOf('thon-aguilla-huile-vegetale')).toEqual({ 'Lot de 3 boîtes': 1500, 'Lot de 6 boîtes': 2500, 'Douzaine (12 boîtes)': 4800 });
     expect(priceOf('fromage-les-enfants-96-portions')).toEqual({ '-': 8500 });
   });
+  it('huile de parfum : 11 senteurs × 2 formats, même prix quelle que soit la senteur', () => {
+    const p = shopProducts.find((x) => x.slug === 'huile-de-parfum-roll-on')!;
+    expect(p.option2_name).toBe('Senteur (inspirée de)');
+    expect(p.variants).toHaveLength(22);
+    expect(new Set(p.variants.map((v) => v.option2))).toEqual(new Set(['Le Male Elixir', '1 Million', 'Escada', 'Allure Femme', 'Miss Dior', 'Kayali Vanille', 'Kayali Wedding', 'Chanel N°5', 'Evidence', 'Mon Guerlain', 'Kayali Pistachio']));
+    for (const v of p.variants) expect(v.price_override ?? p.price).toBe(v.option1 === 'À l’unité' ? 1500 : 13500);
+    expect(new Set(p.variants.map((v) => v.id)).size).toBe(22);
+    expect(p.description).toContain('ne sont ni fabriquées ni distribuées par les marques');
+  });
   it('prix de base = format le moins cher ; pas de contenu de démonstration', () => {
     for (const p of shopProducts) {
       expect(p.price).toBe(Math.min(...p.variants.map((v) => v.price_override ?? p.price)));

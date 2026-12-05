@@ -45,7 +45,7 @@ export function ProductCard({ product, catalog, eager }: { product: ProductWithR
   const category = catalog.categories.find((c) => c.id === product.category_id);
   const activeVariants = product.variants.filter((v) => v.is_active);
   const single = activeVariants.length === 1 ? activeVariants[0] : null;
-  const colors = [...new Map(activeVariants.filter((v) => v.option2).map((v) => [v.option2, v.color_hex])).entries()];
+  const colors = [...new Map(activeVariants.filter((v) => v.option2 && v.color_hex).map((v) => [v.option2, v.color_hex])).entries()];
   const { toast, openCart } = useUi();
   const [img1, img2] = product.images;
 

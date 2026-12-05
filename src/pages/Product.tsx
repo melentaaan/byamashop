@@ -271,10 +271,18 @@ export default function ProductPage() {
                   {opt2.map(([name, hex]) => {
                     const available = optAvailable(variant?.option1 ?? (opt1.length ? opt1[0] : null), name);
                     return (
-                      <button key={name} type="button" className={`swatch ${available ? '' : 'is-out'}`} aria-pressed={variant?.option2 === name}
-                        onClick={() => select(variant?.option1 ?? null, name, 2)} aria-label={`${name}${available ? '' : ' (épuisé)'}`} title={name}>
-                        <span style={{ background: hex ?? '#ddd' }} />
-                      </button>
+                      hex ? (
+                        <button key={name} type="button" className={`swatch ${available ? '' : 'is-out'}`} aria-pressed={variant?.option2 === name}
+                          onClick={() => select(variant?.option1 ?? null, name, 2)} aria-label={`${name}${available ? '' : ' (épuisé)'}`} title={name}>
+                          <span style={{ background: hex }} />
+                        </button>
+                      ) : (
+                        // option sans couleur (ex. senteur) : bouton texte
+                        <button key={name} type="button" className={`size-btn ${available ? '' : 'is-out'}`} aria-pressed={variant?.option2 === name}
+                          onClick={() => select(variant?.option1 ?? null, name, 2)} aria-label={`${name}${available ? '' : ' (épuisé)'}`}>
+                          {name}
+                        </button>
+                      )
                     );
                   })}
                 </div>

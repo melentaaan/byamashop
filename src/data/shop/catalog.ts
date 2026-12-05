@@ -39,6 +39,8 @@ interface Spec {
   formats: { label: string; price: number }[];
   /** Nom du choix affiché sur la fiche (« Format », « Quantité »…) */
   formatName?: string;
+  /** Second choix sans couleur (ex. senteurs) : une variante par format × valeur */
+  choice?: { name: string; values: string[] };
   photo: string;
   imageAlt: string;
   short: string;
@@ -51,11 +53,13 @@ const SPECS: Spec[] = [
   {
     slug: 'huile-de-parfum-roll-on', name: 'Huile de parfum en roll-on', cat: 'parfums',
     formats: [{ label: 'À l’unité', price: 1500 }, { label: 'Douzaine (12 flacons)', price: 13500 }],
+    // liste communiquée par la boutique le 5 décembre 2026 (affiche « Les senteurs disponibles »)
+    choice: { name: 'Senteur (inspirée de)', values: ['Le Male Elixir', '1 Million', 'Escada', 'Allure Femme', 'Miss Dior', 'Kayali Vanille', 'Kayali Wedding', 'Chanel N°5', 'Evidence', 'Mon Guerlain', 'Kayali Pistachio'] },
     photo: 'huile-de-parfum', imageAlt: 'Flacons roll-on d’huile de parfum à bouchon noir, étiquetés par senteur',
     short: 'Huile parfumée en roll-on, à l’unité ou à la douzaine.',
-    description: 'Des huiles de parfum en flacon roll-on en verre, faciles à glisser dans un sac. Quelques touches suffisent sur les poignets ou dans le cou.\n\nPlusieurs senteurs sont proposées selon les arrivages : demandez-nous la liste du moment sur WhatsApp.',
-    details: 'Contenance : à préciser par la boutique\nSenteurs : selon arrivage, liste sur demande',
-    tags: ['parfum', 'huile', 'roll-on'],
+    description: 'Des huiles de parfum en flacon roll-on en verre, faciles à glisser dans un sac. Quelques touches suffisent sur les poignets ou dans le cou.\n\nChoisissez votre senteur parmi onze inspirations, à l’unité ou à la douzaine.\n\nNos huiles sont inspirées des parfums cités : elles ne sont ni fabriquées ni distribuées par les marques correspondantes, dont les noms servent uniquement à décrire la senteur.',
+    details: 'Contenance : à préciser par la boutique\nSenteurs : 11 inspirations, au choix',
+    tags: ['parfum', 'huile', 'roll-on', 'senteur'],
   },
   {
     slug: 'graisse-de-chameau', name: 'Graisse de chameau du Sahara marocain', cat: 'produits-du-maroc',
@@ -125,7 +129,7 @@ export const shopProducts: ProductWithRelations[] = SPECS.map((s, i) => {
     condition_note: null,
     tags: s.tags,
     option1_name: s.formatName ?? 'Format',
-    option2_name: 'Couleur',
+    option2_name: s.choice?.name ?? 'Couleur',
     seo_title: null,
     seo_description: null,
     sort_order: i,
@@ -134,14 +138,15 @@ export const shopProducts: ProductWithRelations[] = SPECS.map((s, i) => {
     created_at: new Date(Date.parse(TIMESTAMP) + i * 60_000).toISOString(),
     updated_at: TIMESTAMP,
   };
-  // un seul format : pas de choix affiché ; sinon, une variante par format avec son prix
+  // un seul format : pas de choix affiché ; sinon, une variante par format (× valeur du second choix) avec son prix
   const single = s.formats.length === 1;
-  const variants: ProductVariant[] = s.formats.map((f, position) => ({
-    id: demoId(`variant:${s.slug}:${single ? '-' : f.label}:-`),
+  const values: (string | null)[] = s.choice?.values ?? [null];
+  const variants: ProductVariant[] = s.formats.flatMap((f) => values.map((v) => ({ f, v }))).map(({ f, v }, position) => ({
+    id: demoId(`variant:${s.slug}:${single ? '-' : f.label}:${v ?? '-'}`),
     product_id: id,
     sku: null,
     option1: single ? null : f.label,
-    option2: null,
+    option2: v,
     color_hex: null,
     price_override: f.price === product.price ? null : f.price,
     stock: 10, // stock provisoire

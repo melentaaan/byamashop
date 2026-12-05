@@ -106,7 +106,8 @@ export function facetValues(products: ProductWithRelations[]) {
     for (const v of p.variants) {
       if (!v.is_active) continue;
       if (v.option1 && p.option1_name === 'Taille') sizes.set(v.option1, (sizes.get(v.option1) ?? 0) + 1);
-      if (v.option2) colors.set(v.option2, v.color_hex);
+      // filtre « Couleur » : seulement les vraies couleurs (une senteur n'a pas de code couleur)
+      if (v.option2 && v.color_hex) colors.set(v.option2, v.color_hex);
     }
   }
   const sizeOrder = ['XS', 'S', 'S/M', 'M', 'L', 'L/XL', 'XL', 'XXL', 'Taille unique'];
